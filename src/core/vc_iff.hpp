@@ -1,21 +1,21 @@
 #pragma once
 
 #include <span>
-#include <core/fourcc.hpp>
+#include <mco/fourcc.hpp>
 #include <mco/io/stream.hpp>
 
 namespace vc::iff {
 
     /// Chunk structure as stored in all .iff or such files.
     struct Chunk {
-        FourCC chunkId;
+        mco::FourCC chunkId;
         u32 chunkSize;
     };
 
     class IffChunkSink {
     public:
         virtual ~IffChunkSink() = default;
-        virtual void onChunk(FourCC chunkId, std::span<u8> chunkData) = 0;
+        virtual void onChunk(mco::FourCC chunkId, std::span<u8> chunkData) = 0;
     };
 
     void readChunksFromStream(mco::Stream& stream, IffChunkSink& sink);
@@ -30,7 +30,7 @@ namespace vc::iff {
             explicit FunSink(F&& f)
                 : function(static_cast<F&&>(f)) {}
 
-            void onChunk(FourCC chunkId, std::span<u8> chunkData) override {
+            void onChunk(mco::FourCC chunkId, std::span<u8> chunkData) override {
                 function(chunkId, chunkData);
             }
         };
