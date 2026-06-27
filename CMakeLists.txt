@@ -19,6 +19,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 
 # Third party dependencies
 add_subdirectory(third_party/mcolib)
+# libraries
+add_subdirectory(src/core)
 add_subdirectory(src/archive)
+
 add_subdirectory(src/tools)
 
