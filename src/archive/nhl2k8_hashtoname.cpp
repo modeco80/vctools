@@ -79,6 +79,7 @@ BEGIN_HASH_NAME_TABLE(nhl2k8)
 	HASH_NAME_AUDIO("color_plyrs"),
 	HASH_NAME_AUDIO("crowd"),
 	HASH_NAME_AUDIO("lines"),
+	HASH_NAME_AUDIO("femusic"),
 	HASH_NAME_AUDIO("music"),
 	HASH_NAME_AUDIO("pa_plyrs"),
 	HASH_NAME_AUDIO("playercom"),
