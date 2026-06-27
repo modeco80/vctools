@@ -1,7 +1,9 @@
 add_library(vcarchive_lib
     hashtoname.cpp
-    nhl2k8_hashtoname.cpp
-    vcarchive_reader.cpp
+
+    # ps2-specific files
+    ps2/nhl2k8_hashtoname.cpp
+    ps2/reader.cpp
 )
 
 vc_target(vcarchive_lib)

@@ -15,13 +15,17 @@ struct HashNameTable {
     u32 tableLength;
 };
 
+
+#define DECLARE_HASH_NAME_TABLE(name) \
+     extern const HashNameTable HashNameTable_##name
+
 /// Begins the hash to name table.
 #define BEGIN_HASH_NAME_TABLE(name) \
     constinit const static HashNameTableEntry hashNameMappingTable_##name[] = {
 
 /// Adds a hash to the name table. Computes the hash at compile time.
 #define HASH_NAME(name) \
-    { vcCrcStringCase(name), name, (sizeof(name)-1) } \
+    { vc::crc32StringCase(name), name, (sizeof(name)-1) } \
 
 // mainly to avoid listing them a billion times over.
 #define HASH_NAME_LANGUAGE(name) \
@@ -52,7 +56,10 @@ struct HashNameTable {
 #define END_HASH_NAME_TABLE(name) \
     }; \
     \
-    extern "C" const HashNameTable gHashNameTable_##name = { \
-        .pTable = &hashNameMappingTable_##name[0], \
-        .tableLength = sizeof(hashNameMappingTable_##name) / sizeof(hashNameMappingTable_##name[0]) \
-    };
+    namespace vc {  \
+        DECLARE_HASH_NAME_TABLE(name) = { \
+            .pTable = &hashNameMappingTable_##name[0], \
+            .tableLength = sizeof(hashNameMappingTable_##name) / sizeof(hashNameMappingTable_##name[0]) \
+        }; \
+    }
+

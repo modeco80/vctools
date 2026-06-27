@@ -1,11 +1,11 @@
-#include "hashtoname_table.hpp"
+#include <archive/hashtoname_table.hpp>
 
 // This is a game-specific table which provides hash to name mappings for
 // the archive data. This table contains only names which are completely static.
 //
 // The hash lookup function which uses this table also brute-forces keys dynamically at runtime,
 // which takes much less time (since we drastically limit the domain the bruteforce needs)
-BEGIN_HASH_NAME_TABLE(nhl2k8)
+BEGIN_HASH_NAME_TABLE(nhl2k8_ps2)
 	HASH_NAME("3dOverlays.iff"),
 	HASH_NAME("AIAnimData.iff"),
 	HASH_NAME("ANM_TableInfo.iff"),
@@ -117,4 +117,4 @@ BEGIN_HASH_NAME_TABLE(nhl2k8)
 	HASH_NAME_LANGUAGE_SUFFIX("Dolby_", ".iff"),
 	HASH_NAME_LANGUAGE_SUFFIX("StrategyDiagrams_", ".iff"),
 	HASH_NAME_LANGUAGE_SUFFIX("loading_", ".iff"),
-END_HASH_NAME_TABLE(nhl2k8)
+END_HASH_NAME_TABLE(nhl2k8_ps2)

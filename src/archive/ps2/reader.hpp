@@ -1,0 +1,33 @@
+#pragma once
+#include <archive/hashtoname.hpp>
+#include <archive/ps2/types.hpp>
+#include <filesystem>
+#include <mco/io/stream.hpp>
+#include <vector>
+
+namespace vc::ps2 {
+	/// FIXME: may be nice to handle split archives "properly" by actually opening 0 and subsequent ones
+	/// like actual VCDvd irx code does..
+	class ArchiveReader {
+		mco::Stream& archiveStream;
+		const HashNameTable* table;
+		ArchiveHeader header;
+		std::vector<ArchiveTocEntry> toc;
+
+	   public:
+		explicit ArchiveReader(mco::Stream& stream)
+			: archiveStream(stream) {
+			// TODO: Require random-access stream
+		}
+
+		bool init(const HashNameTable& table);
+		const std::vector<ArchiveTocEntry>& getToc() const;
+
+		std::string getFilenameForEnt(const ArchiveTocEntry& ent);
+
+		/// Returns a path for an entry.
+		std::filesystem::path getPathForEnt(const ArchiveTocEntry& ent);
+
+		void dumpFile(const ArchiveTocEntry& ent);
+	};
+} // namespace vc::ps2

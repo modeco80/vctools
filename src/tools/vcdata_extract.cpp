@@ -4,8 +4,7 @@
 //! Usage:
 //! Concatenate the 0-1-2-3 etc files in VCDATA/ into one file.
 //! Then run this tool with the path to the concatenated file.
-#include <archive/hashtoname.hpp>
-#include <archive/vcarchive_reader.hpp>
+#include <archive/ps2/reader.hpp>
 #include <mco/io/file_stream.hpp>
 
 int main(int argc, char** argv) {
@@ -19,8 +18,8 @@ int main(int argc, char** argv) {
 
 	auto fs = mco::FileStream::open(argv[1], mco::FileStream::Read);
 
-	VCArchiveReader reader(fs);
-	if(!reader.init(gHashNameTable_nhl2k8)) {
+	vc::ps2::ArchiveReader reader(fs);
+	if(!reader.init(vc::HashNameTable_nhl2k8_ps2)) {
 		printf("Failure to initalize reader\n");
 		return 1;
 	}
