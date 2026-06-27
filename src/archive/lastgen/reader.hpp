@@ -1,11 +1,11 @@
 #pragma once
 #include <archive/hashtoname.hpp>
-#include <archive/ps2/types.hpp>
+#include <archive/lastgen/types.hpp>
 #include <filesystem>
 #include <mco/io/stream.hpp>
 #include <vector>
 
-namespace vc::ps2 {
+namespace vc::lastgen {
 	/// FIXME: may be nice to handle split archives "properly" by actually opening 0 and subsequent ones
 	/// like actual VCDvd irx code does..
 	class ArchiveReader {
@@ -30,4 +30,4 @@ namespace vc::ps2 {
 
 		void dumpFile(const ArchiveTocEntry& ent);
 	};
-} // namespace vc::ps2
+} // namespace vc::lastgen

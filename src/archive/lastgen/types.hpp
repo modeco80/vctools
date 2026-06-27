@@ -1,7 +1,7 @@
 #pragma once
 #include <mco/base_types.hpp>
 
-namespace vc::ps2 {
+namespace vc::lastgen {
 
 	/// helper which converts a lba value to a proper offset.
 	constexpr u64 lbaToOffset(u32 lba) {
@@ -15,7 +15,7 @@ namespace vc::ps2 {
 		u32 hasSubarchiveNameTable; // TODO
 
 		/// The amount of subarchive files.
-		/// This directly cooresponds to the 0/1/2/3 etc files in the
+		/// This directly cooresponds to the amount of 0/1/2/3 etc files in the
 		/// VCDATA/ folder.
 		u32 subarchiveCount;
 

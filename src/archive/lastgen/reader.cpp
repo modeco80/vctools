@@ -3,15 +3,9 @@
 #include <mco/io/stream_utils.hpp>
 
 #include <archive/hashtoname.hpp>
-#include <archive/ps2/reader.hpp>
+#include <archive/lastgen/reader.hpp>
 
-// class SubstreamStream : public mco::Stream {
-//	vector<mco::FileStream> streams;
-//  u32 currentStream;
-//  u32 seekptr; // seek pointer throughout ALL files.
-// };
-
-namespace vc::ps2 {
+namespace vc::lastgen {
 	bool ArchiveReader::init(const HashNameTable& table) {
 		this->table = &table;
 
