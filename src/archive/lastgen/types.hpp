@@ -1,7 +1,7 @@
 #pragma once
 #include <mco/base_types.hpp>
 
-namespace vc::lastgen {
+namespace vc::archive::lastgen {
 
 	/// helper which converts a lba value to a proper offset.
 	constexpr u64 lbaToOffset(u32 lba) {

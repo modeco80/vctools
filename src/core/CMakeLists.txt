@@ -1,4 +1,5 @@
 add_library(vccore_lib
+    hashtoname.cpp
     vc_iff.cpp
 )
 

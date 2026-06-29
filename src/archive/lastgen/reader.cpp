@@ -5,9 +5,10 @@
 #include <archive/hashtoname.hpp>
 #include <archive/lastgen/reader.hpp>
 
-namespace vc::lastgen {
-	bool ArchiveReader::init(const HashNameTable& table) {
+namespace vc::archive::lastgen {
+	bool ArchiveReader::init(const HashNameTable& table, HashBruteforce* bruteforce) {
 		this->table = &table;
+		this->bruteforce = bruteforce;
 
 		// Read the archive header.
 		if(auto n = archiveStream.read(&header, sizeof(header)) != sizeof(header))
@@ -26,7 +27,7 @@ namespace vc::lastgen {
 
 	std::string ArchiveReader::getFilenameForEnt(const ArchiveTocEntry& ent) {
 		// Look up the hash name table first. If it's there then just return that
-		if(auto pathView = hashFindName(ent.hash, *table); pathView) {
+		if(auto pathView = hashFindName(ent.hash, *table, bruteforce); pathView) {
 			return std::string(*pathView);
 		}
 

@@ -18,8 +18,8 @@ int main(int argc, char** argv) {
 
 	auto fs = mco::FileStream::open(argv[1], mco::FileStream::Read);
 
-	vc::lastgen::ArchiveReader reader(fs);
-	if(!reader.init(vc::HashNameTable_nhl2k8_ps2)) {
+	vc::archive::lastgen::ArchiveReader reader(fs);
+	if(!reader.init(vc::archive::lastgen::HashNameTable_nhl2k8_ps2, vc::archive::lastgen::nhlk8_ps2Bruteforce())) {
 		printf("Failure to initalize reader\n");
 		return 1;
 	}
